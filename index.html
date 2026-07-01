@@ -349,6 +349,14 @@
                 padding: 10px 20px;
                 font-size: 13px;
             }
+
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* 滚动条样式 */
@@ -367,6 +375,114 @@
 
         .chat-messages::-webkit-scrollbar-thumb:hover {
             background: #ff2d6a;
+        }
+
+        /* 作品展示区 */
+        .works-section {
+            background: #141414;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            border: 1px solid #1a1a1a;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .work-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #222;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .work-card:hover {
+            border-color: #ff2d6a;
+            transform: translateY(-2px);
+        }
+
+        .work-tag {
+            display: inline-block;
+            font-size: 11px;
+            color: #ff2d6a;
+            background: rgba(255, 45, 106, 0.1);
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .work-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #eee;
+            margin-bottom: 8px;
+        }
+
+        .work-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 联系方式区 */
+        .contact-section {
+            background: #141414;
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid #1a1a1a;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .contact-item {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #222;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: #ff2d6a;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .contact-value {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .contact-value a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-value a:hover {
+            color: #ff2d6a;
         }
     </style>
 </head>
@@ -406,6 +522,33 @@
             </div>
         </section>
 
+        <!-- 作品展示区 -->
+        <section class="works-section">
+            <h2 class="section-title">作品展示</h2>
+            <div class="works-grid">
+                <div class="work-card">
+                    <span class="work-tag">内容策划</span>
+                    <h3 class="work-title">品牌内容策划项目</h3>
+                    <p class="work-desc">为多个品牌策划内容营销方案，涵盖社交媒体、短视频等形式</p>
+                </div>
+                <div class="work-card">
+                    <span class="work-tag">AI 应用</span>
+                    <h3 class="work-title">AI 辅助写作工具探索</h3>
+                    <p class="work-desc">研究和实践 AI 在内容创作中的应用，提升写作效率</p>
+                </div>
+                <div class="work-card">
+                    <span class="work-tag">写作</span>
+                    <h3 class="work-title">个人公众号运营</h3>
+                    <p class="work-desc">持续输出关于 AI、内容创作的思考和实践文章</p>
+                </div>
+                <div class="work-card">
+                    <span class="work-tag">知识整理</span>
+                    <h3 class="work-title">学习笔记与方法论</h3>
+                    <p class="work-desc">整理个人学习方法和知识管理体系</p>
+                </div>
+            </div>
+        </section>
+
         <!-- 数字分身聊天区 -->
         <section class="chat-section">
             <div class="chat-header">
@@ -432,6 +575,28 @@
             <div class="chat-input">
                 <input type="text" id="userInput" placeholder="输入你的问题..." onkeypress="handleKeyPress(event)">
                 <button onclick="sendMessage()">发送</button>
+            </div>
+        </section>
+
+        <!-- 联系方式区 -->
+        <section class="contact-section">
+            <h2 class="section-title">联系我</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">✉</div>
+                    <div class="contact-label">邮箱</div>
+                    <div class="contact-value"><a href="mailto:liaoqianqi@example.com">liaoqianqi@example.com</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div class="contact-label">微信</div>
+                    <div class="contact-value">liaoqianqi</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🔗</div>
+                    <div class="contact-label">社交</div>
+                    <div class="contact-value">欢迎私信交流</div>
+                </div>
             </div>
         </section>
     </div>
