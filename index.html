@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>廖健祺 - 内容策划</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 24px 40px;
+        }
+
+        /* 头像区域 */
+        .avatar-section {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff2d6a 0%, #ff6b9d 100%);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: #0a0a0a;
+            box-shadow: 0 0 40px rgba(255, 45, 106, 0.3);
+        }
+
+        .name {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 32px;
+        }
+
+        .chat-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid #333;
+            border-radius: 24px;
+            padding: 12px 24px;
+            color: #888;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chat-trigger:hover {
+            border-color: #ff2d6a;
+            color: #ff2d6a;
+        }
+
+        .chat-trigger-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* 信息卡片 */
+        .info-section {
+            background: #141414;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            border: 1px solid #1a1a1a;
+        }
+
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff2d6a;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .info-item {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 3px solid #ff2d6a;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* 聊天区域 */
+        .chat-section {
+            background: #141414;
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid #1a1a1a;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff2d6a 0%, #ff6b9d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #0a0a0a;
+            font-weight: bold;
+        }
+
+        .chat-status {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #eee;
+        }
+
+        .chat-online {
+            font-size: 12px;
+            color: #4ade80;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 16px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .message.bot {
+            flex-direction: row;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .message.bot .message-avatar {
+            background: linear-gradient(135deg, #ff2d6a 0%, #ff6b9d 100%);
+            color: #0a0a0a;
+        }
+
+        .message.user .message-avatar {
+            background: #444;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.bot .message-bubble {
+            background: #222;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user .message-bubble {
+            background: #ff2d6a;
+            color: #0a0a0a;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input input:focus {
+            border-color: #ff2d6a;
+        }
+
+        .chat-input input::placeholder {
+            color: #666;
+        }
+
+        .chat-input button {
+            background: linear-gradient(135deg, #ff2d6a 0%, #ff6b9d 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 24px;
+            color: #0a0a0a;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .chat-input button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(255, 45, 106, 0.4);
+        }
+
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+            margin-bottom: 20px;
+        }
+
+        .quick-btn {
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 8px 16px;
+            color: #aaa;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover {
+            background: #ff2d6a;
+            color: #0a0a0a;
+            border-color: #ff2d6a;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 16px 32px;
+            }
+
+            .avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+
+            .name {
+                font-size: 28px;
+            }
+
+            .tagline {
+                font-size: 16px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-messages {
+                height: 250px;
+            }
+
+            .message-bubble {
+                max-width: 80%;
+            }
+
+            .chat-trigger {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+
+        /* 滚动条样式 */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #ff2d6a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头像和基本信息 -->
+        <section class="avatar-section">
+            <div class="avatar">JQ</div>
+            <h1 class="name">廖健祺</h1>
+            <p class="tagline">一个正在学习用 AI 做产品的内容策划</p>
+            <button class="chat-trigger" onclick="scrollToChat()">
+                <span class="chat-trigger-dot"></span>
+                和我的数字分身聊聊
+            </button>
+        </section>
+
+        <!-- 个人信息区 -->
+        <section class="info-section">
+            <h2 class="section-title">关于我</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">现在在做</div>
+                    <div class="info-value">整理自己的作品和写作方向</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">兴趣领域</div>
+                    <div class="info-value">AI 应用、写作、旅行</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">擅长的事</div>
+                    <div class="info-value">把复杂问题讲成人话</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">职业方向</div>
+                    <div class="info-value">内容策划</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数字分身聊天区 -->
+        <section class="chat-section">
+            <div class="chat-header">
+                <div class="chat-avatar">JQ</div>
+                <div class="chat-status">
+                    <span class="chat-name">健祺的数字分身</span>
+                    <span class="chat-online">● 在线</span>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-avatar">JQ</div>
+                    <div class="message-bubble">你好！我是健祺的数字分身。有什么想了解的，直接问我就好～</div>
+                </div>
+            </div>
+
+            <div class="quick-questions">
+                <button class="quick-btn" onclick="askQuestion('你现在在做什么？')">你现在在做什么？</button>
+                <button class="quick-btn" onclick="askQuestion('你有哪些作品？')">你有哪些作品？</button>
+                <button class="quick-btn" onclick="askQuestion('怎么联系你？')">怎么联系你？</button>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="输入你的问题..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">发送</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+
+        const responses = {
+            '你现在在做什么？': '最近主要在做两件事：一是搭建自己的个人主页，整理过往的作品和思考；二是在探索 AI 在内容创作领域的应用，比如用 AI 辅助写作、做内容策划等。',
+            '你有哪些作品？': '我之前做过一些内容策划和写作相关的项目，目前还在整理中。等个人主页完善后，会把作品集放上来。你可以先关注我的动态～',
+            '怎么联系你？': '可以通过以下方式联系我：\n• 邮箱：liaoqianqi@example.com\n• 微信：liaoqianqi\n\n或者直接在这个聊天区留言，我会尽快回复！',
+            '你的兴趣是什么？': '我对 AI 应用、写作和旅行都很感兴趣。特别是 AI 和内容创作的结合，觉得这是一个很有意思的方向。',
+            '你擅长什么？': '我比较擅长把复杂的问题用简单的话讲清楚，这也是我在内容策划方面的一个特点。另外对 AI 工具的应用也有一些实践经验。',
+            'default': '这个问题很好！不过我目前的知识库还在建设中。你可以试试问我关于健祺的工作、作品或联系方式的问题～'
+        };
+
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${isUser ? '你' : 'JQ'}</div>
+                <div class="message-bubble">${text.replace(/\n/g, '<br>')}</div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getResponse(question) {
+            const lowerQuestion = question.toLowerCase();
+            
+            for (const [key, value] of Object.entries(responses)) {
+                if (key !== 'default' && lowerQuestion.includes(key.replace('？', ''))) {
+                    return value;
+                }
+            }
+
+            if (lowerQuestion.includes('做') || lowerQuestion.includes('工作')) {
+                return responses['你现在在做什么？'];
+            }
+            if (lowerQuestion.includes('作品') || lowerQuestion.includes('项目')) {
+                return responses['你有哪些作品？'];
+            }
+            if (lowerQuestion.includes('联系') || lowerQuestion.includes('邮箱') || lowerQuestion.includes('微信')) {
+                return responses['怎么联系你？'];
+            }
+            if (lowerQuestion.includes('兴趣') || lowerQuestion.includes('爱好')) {
+                return responses['你的兴趣是什么？'];
+            }
+            if (lowerQuestion.includes('擅长') || lowerQuestion.includes('能力')) {
+                return responses['你擅长什么？'];
+            }
+
+            return responses['default'];
+        }
+
+        function askQuestion(question) {
+            addMessage(question, true);
+            userInput.value = '';
+
+            setTimeout(() => {
+                const response = getResponse(question);
+                addMessage(response, false);
+            }, 500);
+        }
+
+        function sendMessage() {
+            const question = userInput.value.trim();
+            if (question) {
+                askQuestion(question);
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function scrollToChat() {
+            document.querySelector('.chat-section').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    </script>
+</body>
+</html>
